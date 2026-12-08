@@ -40,7 +40,7 @@ Estimated duration: 10 implementation weeks plus 2 contingency weeks at 30 to 35
 
 ## Author
 
-LinkedIn: **[Profile URL pending]**
+LinkedIn: **[Sreenivas Gunasekaran](https://www.linkedin.com/in/sreenivas-gunasekaran-854584192)**
 
 ## Build
 
