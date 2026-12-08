@@ -1,19 +1,19 @@
 # Authz
 
-A Java library for managing roles, permissions, policies, and assignments with validation and persistent storage.
+A Java library for managing RBAC subjects, roles, policies, and associations with validation and persistent storage.
 
 > [!IMPORTANT]
 > The [PRD](PRD.md) is AI-generated. The library implementation will be written entirely by hand as a personal side project for fun and learning.
 
 ## Requirements
 
-- Create, retrieve, update, delete, and list roles, permissions, and policies.
-- Manage role-permission links and subject assignments.
-- Validate input, prevent duplicates, and protect relationships.
+- Create, retrieve, update, delete, and list subjects, roles, and policies.
+- Manage subject-role and role-policy associations.
+- Validate data, prevent duplicates, and protect relationships.
 - Preserve committed data across application restarts.
 - Handle concurrent changes, report clear errors, and record changes for audit.
 
-Version 1.0 covers access management, not authentication or runtime access enforcement. See the [PRD](PRD.md) for full requirements and acceptance criteria.
+**V1.0.0 manages RBAC data only.** It does not authenticate subjects, make authorization decisions, or enforce access. Authorization interaction is a V2.0.0 candidate; ABAC is a V3.0.0 candidate. See the [PRD](PRD.md) for versioned epics, tasks, and acceptance checks.
 
 ## Status
 
@@ -21,22 +21,21 @@ Version 1.0 covers access management, not authentication or runtime access enfor
 
 | Milestone | Status |
 | --- | --- |
-| PRD | Draft; approval pending |
-| Scope and compatibility decisions | Planned |
-| Library implementation | Not started |
-| Validation and release | Not started |
+| PRD | Draft |
+| V1.0.0 RBAC management | Planned |
+| V2.0.0 authorization interaction | Future candidate |
+| V3.0.0 ABAC enhancements | Future candidate |
 
 ## Roadmap
 
-- [ ] Confirm scope, Java support, policy format, and persistence requirements.
-- [ ] Implement role, permission, and policy management.
-- [ ] Implement assignments and validation.
-- [ ] Add persistence and restart recovery.
-- [ ] Add concurrency protection, error handling, and audit records.
-- [ ] Complete tests, performance checks, and integration documentation.
-- [ ] Validate and publish Version 1.0.
+- [ ] Approve V1.0.0 scope, Java support, policy format, persistence, and audit requirements.
+- [ ] Complete EPIC-V1.0.0-01 through EPIC-V1.0.0-04: project, subject, role, and policy management.
+- [ ] Complete EPIC-V1.0.0-05 through EPIC-V1.0.0-08: associations, validation, persistence, concurrency, and audit.
+- [ ] Complete EPIC-V1.0.0-09: verification, consumer documentation, and V1.0.0 release readiness.
+- [ ] Define and approve V2.0.0 authorization interaction requirements.
+- [ ] Define and approve V3.0.0 ABAC requirements after V2.0.0 scope review.
 
-Estimated duration: 10 implementation weeks plus 2 contingency weeks at 30 to 35 productive hours per week. No release date is committed.
+V1.0.0 estimate: 10 implementation weeks plus 2 contingency weeks at 30 to 35 productive hours per week. No release date is committed. Later versions are not included in this estimate.
 
 ## Author
 
