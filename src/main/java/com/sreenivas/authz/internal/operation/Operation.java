@@ -1,6 +1,6 @@
-package com.sreenivas.authz.model.action;
+package com.sreenivas.authz.internal.operation;
 
-public interface Action {
+public interface Operation {
     String getName();
     boolean isReadOnly();
     boolean isPrivileged();

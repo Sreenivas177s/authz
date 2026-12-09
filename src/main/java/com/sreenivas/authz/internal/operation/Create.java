@@ -1,6 +1,6 @@
-package com.sreenivas.authz.model.action;
+package com.sreenivas.authz.internal.operation;
 
-final class Create implements Action{
+final class Create implements Operation {
     /// @return
     @Override
     public String getName() {

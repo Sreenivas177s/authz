@@ -1,12 +1,12 @@
-package com.sreenivas.authz.model.action;
+package com.sreenivas.authz.internal.operation;
 
 import java.util.concurrent.ConcurrentHashMap;
 
-public class ActionSingletonManager {
+public class OperationSingletonFactory {
 
-    private static final ConcurrentHashMap<String, Action> actionRegistry = new ConcurrentHashMap<>();
+    private static final ConcurrentHashMap<String, Operation> actionRegistry = new ConcurrentHashMap<>();
 
-    public static void register(String actionName, Class<? extends Action> actionClass) throws IllegalArgumentException {
+    public static void register(String actionName, Class<? extends Operation> actionClass) throws IllegalArgumentException {
         if(actionRegistry.containsKey(actionName)){
             String message = String.format("Action - %s already registered", actionName);
             throw new IllegalArgumentException(message);
@@ -25,7 +25,7 @@ public class ActionSingletonManager {
         register("delete", Delete.class);
     }
 
-    public static Action get(String name){
+    public static Operation get(String name){
        return actionRegistry.get(name);
     }
 }

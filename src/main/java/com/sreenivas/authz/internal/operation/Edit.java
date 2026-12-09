@@ -1,10 +1,10 @@
-package com.sreenivas.authz.model.action;
+package com.sreenivas.authz.internal.operation;
 
-final class Delete implements Action {
+final class Edit implements Operation {
     /// @return
     @Override
     public String getName() {
-        return "Delete";
+        return "Edit";
     }
 
     /// @return

@@ -18,7 +18,7 @@
 
 Authz manages role-based access control (RBAC) definitions and relationships. It gives a Java application a consistent way to create and maintain subjects, roles, policies, and their associations. It validates data and stores committed changes.
 
-V1.0.0 is a management library. It does not authenticate subjects. It does not decide whether a subject can perform an action. It does not enforce access to application resources. The consuming application owns authentication and authorization decisions.
+V1.0.0 is a management library. It does not authenticate subjects. It does not decide whether a subject can perform an operation. It does not enforce access to application resources. The consuming application owns authentication and authorization decisions.
 
 ## 2. Domain Terms
 
@@ -27,12 +27,12 @@ V1.0.0 is a management library. It does not authenticate subjects. It does not d
 | Subject | A stable external identity reference recorded by the consuming application. Authz stores the reference; it does not establish or verify identity. |
 | Role | A named group that can be assigned to subjects and associated with policies. |
 | Policy | A versioned definition that contains permission statements. V1.0.0 stores and validates its structure; it does not evaluate its meaning. |
-| Permission statement | A declaration of an action and a resource scope within a policy. V1.0.0 treats it as policy data, not as an access decision. |
+| Permission statement | A declaration of an operation and a resource scope within a policy. V1.0.0 treats it as policy data, not as an access decision. |
 | Action | An operation name defined by the consuming application and referenced by a permission statement. |
 | Resource scope | A resource identifier or scope label defined by the consuming application and referenced by a permission statement. |
 | Association | A managed link. V1.0.0 supports subject-to-role and role-to-policy associations. |
 | Authentication | Verification of a subject's identity. It is outside V1.0.0 scope. |
-| Authorization decision | A permit or deny result for a subject, action, and resource request. It is outside V1.0.0 scope. |
+| Authorization decision | A permit or deny result for a subject, operation, and resource request. It is outside V1.0.0 scope. |
 | Committed change | A change that the persistence system confirms as successful. |
 | Actor | The identity value supplied by the consuming application to identify the caller of a management operation. Authz does not verify it. |
 
@@ -44,7 +44,7 @@ The V1.0.0 domain is a management graph, not an authorization engine:
 
 The arrows represent stored associations or containment only. A subject may have multiple roles, and a role may be assigned to multiple subjects. A role may be associated with multiple policies, and a policy may be associated with multiple roles. A policy may contain multiple permission statements. V1.0.0 does not create direct subject-to-policy associations or infer them as stored relationships.
 
-These relationships do not prove that a subject has effective access. V1.0.0 does not combine policies, calculate effective permissions, resolve conflicts, apply deny-overrides rules, or return permit or deny decisions. The terms action and resource scope describe application-owned values in policy data. Authz does not verify that those actions or resources exist, or enforce access to them.
+These relationships do not prove that a subject has effective access. V1.0.0 does not combine policies, calculate effective permissions, resolve conflicts, apply deny-overrides rules, or return permit or deny decisions. The terms operation and resource scope describe application-owned values in policy data. Authz does not verify that those actions or resources exist, or enforce access to them.
 
 | Boundary | V1.0.0 responsibility | Outside V1.0.0 |
 | --- | --- | --- |
@@ -55,7 +55,7 @@ These relationships do not prove that a subject has effective access. V1.0.0 doe
 | Attribute-based rules | No attribute model is provided. | Attribute evaluation and ABAC rules. These may be considered for V3.0.0 after V2.0.0 scope approval. |
 | Administration security | Accept caller-supplied actor context and record management changes. | Decide whether that actor is allowed to perform a management operation. The consuming application owns that check. |
 
-The consuming application owns the meaning and lifecycle of subject identities, action names, resource identifiers, and authorization enforcement. V1.0.0 owns the integrity and persistence of the RBAC data that it stores.
+The consuming application owns the meaning and lifecycle of subject identities, operation names, resource identifiers, and authorization enforcement. V1.0.0 owns the integrity and persistence of the RBAC data that it stores.
 
 ## 3. Version Scope
 
@@ -63,7 +63,7 @@ The consuming application owns the meaning and lifecycle of subject identities, 
 | --- | --- | --- |
 | V1.0.0 | Create and manage RBAC data: subjects, roles, policies, associations, validation, persistence, and audit history. No authentication or authorization decisions. | Planned release |
 | V2.0.0 | Optional authorization interaction based on V1 RBAC data. Define and evaluate authorization requests, and return a decision with an explanation. No authentication. | Future candidate |
-| V3.0.0 | ABAC enhancement. Add subject, resource, action, and environment attributes to authorization rules and requests. | Future candidate; depends on V2.0.0 scope approval |
+| V3.0.0 | ABAC enhancement. Add subject, resource, operation, and environment attributes to authorization rules and requests. | Future candidate; depends on V2.0.0 scope approval |
 
 V2.0.0 and V3.0.0 are candidates, not commitments. Each requires approved requirements, compatibility review, and its own acceptance criteria before implementation.
 
@@ -220,8 +220,8 @@ Future epics are listed for roadmap visibility. They are not V1.0.0 requirements
 
 ### EPIC-V2.0.0-01: RBAC Authorization Interaction
 
-Candidate scope: define an authorization request using a subject, action, and resource; evaluate it using V1 RBAC data; return an explicit decision and, where supported, a reason. This epic does not include identity verification or authentication. Its detailed tasks and acceptance checks require a separate approved specification.
+Candidate scope: define an authorization request using a subject, operation, and resource; evaluate it using V1 RBAC data; return an explicit decision and, where supported, a reason. This epic does not include identity verification or authentication. Its detailed tasks and acceptance checks require a separate approved specification.
 
 ### EPIC-V3.0.0-01: ABAC Enhancements
 
-Candidate scope: add subject, resource, action, and environment attributes to authorization requests and policy rules. Define attribute validation, policy combination, missing-attribute behavior, and decision explanations. This epic depends on an approved V2.0.0 authorization contract. Its detailed tasks and acceptance checks require a separate approved specification.
+Candidate scope: add subject, resource, operation, and environment attributes to authorization requests and policy rules. Define attribute validation, policy combination, missing-attribute behavior, and decision explanations. This epic depends on an approved V2.0.0 authorization contract. Its detailed tasks and acceptance checks require a separate approved specification.
